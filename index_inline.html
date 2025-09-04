@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Megha S Biju</title>
+  <style>
+    /* Old Money Aesthetic */
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: #fdfaf6;
+      color: #1a2e35;
+      line-height: 1.6;
+    }
+
+    h1, h2 {
+      font-family: 'Georgia', serif;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: #014d40;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #d4af37;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -3px;
+      background: #d4af37;
+      transition: width 0.3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3rem 2rem;
+      background: linear-gradient(135deg, #f5f5dc, #e6e2d3);
+      flex-wrap: wrap;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero-text h2 {
+      font-size: 2.2rem;
+      color: #014d40;
+      animation: slideIn 1.5s ease;
+    }
+
+    .hero-text span {
+      color: #d4af37;
+    }
+
+    .hero-text p {
+      margin: 1rem 0;
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      background: #014d40;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #d4af37;
+      color: #014d40;
+      box-shadow: 0 0 10px rgba(212,175,55,0.6);
+    }
+
+    .hero-img img {
+      max-width: 220px;
+      border-radius: 50%;
+      border: 3px solid #d4af37;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease;
+    }
+
+    /* Sections */
+    section.card {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1.5s ease forwards;
+    }
+
+    section.card:nth-of-type(2) { animation-delay: 0.3s; }
+    section.card:nth-of-type(3) { animation-delay: 0.6s; }
+    section.card:nth-of-type(4) { animation-delay: 0.9s; }
+    section.card:nth-of-type(5) { animation-delay: 1.2s; }
+
+    h2 {
+      color: #014d40;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #d4af37;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .skills-grid span {
+      background: #e6e2d3;
+      padding: 0.5rem 1rem;
+      border-radius: 15px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .skills-grid span:hover {
+      transform: scale(1.1);
+      background: #d4af37;
+      color: white;
+    }
+
+    /* Contact */
+    .contact a {
+      color: #014d40;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact a:hover {
+      color: #d4af37;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #014d40;
+      color: white;
+      margin-top: 2rem;
+      border-top: 2px solid #d4af37;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <h1 class="logo">Megha</h1>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-text">
+      <h2>Hi, I'm <span>Megha S Biju</span></h2>
+      <p>Diploma in Computer Engineering | Aspiring Developer</p>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </div>
+    <div class="hero-img">
+      <img src="profile.png" alt="Profile Picture">
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="card">
+    <h2>About Me</h2>
+    <p>
+      Passionate Computer Engineering student with skills in software development, teamwork, and leadership. 
+      Always eager to learn and take part in innovative projects.
+    </p>
+  </section>
+
+  <!-- Education Section -->
+  <section class="card">
+    <h2>Education</h2>
+    <ul>
+      <li>Diploma in Computer Engineering – Govt Polytechnic College, Nedumangad (2021–2024)</li>
+      <li>Higher Secondary – Govt Girls HSS, Nedumangad (2021)</li>
+      <li>Secondary School – Govt Girls HSS, Nedumangad (2019)</li>
+    </ul>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="card">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <span>C</span><span>Java</span><span>Python</span><span>HTML & CSS</span><span>Django</span>
+      <span>Leadership</span><span>Teamwork</span><span>Project Management</span>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="card">
+    <h2>Projects & Seminar</h2>
+    <ul>
+      <li><strong>Kudumbashree Loan Management System</strong> – Django</li>
+      <li><strong>Employee Payroll System</strong> – C</li>
+      <li><strong>Wireless Charging of Mobile Phones</strong> – Seminar</li>
+    </ul>
+  </section>
+
+  <!-- Internships -->
+  <section class="card">
+    <h2>Internships</h2>
+    <ul>
+      <li>Python Internship – M Squared Software & Services, Technopark (May 2023)</li>
+      <li>Communication & Interpersonal Skills – YourInternship (May 2022)</li>
+    </ul>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="card contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:meghasbiju6@gmail.com">meghasbiju6@gmail.com</a></p>
+    <p>Phone: <a href="tel:+917736504534">+91 7736504534</a></p>
+    <p><a href="https://www.linkedin.com/in/megha-s-biju" target="_blank">LinkedIn</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Designed with elegance by Megha S Biju ©</p>
+  </footer>
+
+</body>
+</html>
